@@ -1,9 +1,9 @@
-# 🐳 Guia Completo de Docker
+# Guia Completo de Docker
 
 
 ---
 
-## 📑 Índice
+## Índice
 
 1. [O que é Docker?](#o-que-é-docker)
 2. [Conceitos Fundamentais](#conceitos-fundamentais)
@@ -14,61 +14,57 @@
 7. [Fluxos Práticos Completos](#fluxos-práticos-completos)
 8. [Problemas Comuns e Soluções](#problemas-comuns-e-soluções)
 9. [Boas Práticas](#boas-práticas)
-10. [Cheat Sheet](#cheat-sheet)
+10. [Referência Rápida](#referência-rápida)
 
 ---
 
-## 🎯 O que é Docker?
+## O que é Docker?
 
-Docker é uma plataforma que permite **empacotar e executar aplicações** de forma isolada e consistente, independente do ambiente. 
+Docker é uma plataforma que permite **empacotar e executar aplicações** de forma isolada e consistente, independente do ambiente.
 
-### 🤔 Por que Docker é importante? 
+### Por que Docker é importante?
 
-**Problema comum:**
+**Sem padronização de ambiente:**
 ```
-Desenvolvedor: "Funciona na minha máquina!" 😅
-Servidor: "Erro 500" ❌
+Desenvolvimento: "A aplicação funciona no ambiente local."
+Servidor: "A aplicação apresenta um erro."
 ```
 
 **Com Docker:**
 ```
-Desenvolvedor: "Funciona no meu container!" ✅
-Servidor: "Funciona no meu container!" ✅
+Desenvolvimento: "A aplicação funciona no container."
+Servidor: "A aplicação funciona no container."
 ```
 
-### 📦 Analogia Simples
+### Analogia de Uso
 
-Pense no Docker como um **container de navio**: 
+Uma analogia útil é comparar os containers Docker aos containers usados no transporte marítimo:
 
-```
-🏭 Container de Navio           🐳 Docker Container
-─────────────────────           ──────────────────
-│ Caixa padronizada    │   =   │ Ambiente isolado     │
-│ Funciona em qualquer │   =   │ Roda em qualquer     │
-│ navio/porto         │   =   │ máquina com Docker   │
-│ Carrega mercadorias │   =   │ Carrega sua aplicação│
-─────────────────────           ──────────────────
-```
+| Container marítimo | Container Docker |
+| --- | --- |
+| Caixa padronizada | Ambiente isolado |
+| Transportável entre navios e portos | Executado em máquinas compatíveis com Docker |
+| Transporta mercadorias | Empacota e executa uma aplicação |
 
 ---
 
-## 📚 Conceitos Fundamentais
+## Conceitos Fundamentais
 
-### 1️⃣ **Imagem vs Container**
+### 1. Imagem vs. container
 
-#### 🖼️ **IMAGEM** = Receita de Bolo (Estática)
+#### **Imagem** (artefato imutável)
 - É um **arquivo** que contém tudo que sua aplicação precisa
 - **Imutável** - não muda depois de criada
 - É o "molde" para criar containers
 - Pode criar **múltiplos containers** a partir de uma imagem
 
-#### 📦 **CONTAINER** = Bolo Assado (Dinâmico)
+#### **Container** (instância em execução)
 - É uma **instância rodando** criada a partir de uma imagem
 - **Mutável** - pode ter estado diferente
 - É o que **realmente executa** sua aplicação
 - Pode ter vários containers da mesma imagem
 
-### 📊 Analogia em Programação
+### Relação com Programação Orientada a Objetos
 
 ```javascript
 // IMAGEM = Classe
@@ -83,7 +79,7 @@ const container1 = new MinhaAPI(); // Container rodando na porta 3000
 const container2 = new MinhaAPI(); // Outro container independente
 ```
 
-### 🔄 Ciclo de Vida Completo
+### Ciclo de Vida Completo
 
 ```
 ┌─────────────┐
@@ -113,7 +109,7 @@ const container2 = new MinhaAPI(); // Outro container independente
 
 ---
 
-## 🚀 Instalação e Primeiros Passos
+## Instalação e Primeiros Passos
 
 ### Passo 1: Instalar Docker
 
@@ -150,17 +146,17 @@ docker run hello-world
 
 ---
 
-## 🖼️ Trabalhando com Imagens
+## Trabalhando com Imagens
 
-### O que são Imagens? 
+### O que são Imagens?
 
-Imagens são **arquivos de leitura** que contêm: 
+Imagens são **arquivos de leitura** que contêm:
 - Sistema operacional base (ex: Ubuntu, Alpine)
 - Seu código da aplicação
 - Dependências (Node.js, Python, bibliotecas)
 - Configurações e arquivos necessários
 
-### 📝 Comandos Essenciais
+### Comandos Essenciais
 
 #### 1. **Listar Imagens Locais**
 
@@ -185,10 +181,10 @@ docker images
 
 ```bash
 # Sintaxe básica
-docker build -t nome-da-imagem: versao .
+docker build -t nome-da-imagem:versao .
 
 # Exemplo prático
-docker build -t minha-api:v1.0 . 
+docker build -t minha-api:v1.0 .
 ```
 
 **Explicando cada parte:**
@@ -197,7 +193,7 @@ docker build -t minha-api:v1.0 .
 - `minha-api:v1.0`: Nome e versão da imagem
 - `.`: Contexto (pasta atual com o Dockerfile)
 
-**⚠️ Pré-requisito:** Você precisa ter um `Dockerfile` na pasta! 
+**Pré-requisito:** É necessário ter um `Dockerfile` no diretório.
 
 **Exemplo de Dockerfile simples:**
 ```dockerfile
@@ -214,7 +210,7 @@ COPY package*.json ./
 RUN npm install
 
 # Copiar código da aplicação
-COPY . . 
+COPY . .
 
 # Expor porta
 EXPOSE 3000
@@ -233,7 +229,7 @@ docker build --no-cache -t minha-api:v1.0 .
 docker build -f Dockerfile.prod -t minha-api:prod .
 
 # Ver o processo detalhado
-docker build --progress=plain -t minha-api: v1.0 .
+docker build --progress=plain -t minha-api:v1.0 .
 ```
 
 #### 4. **Baixar Imagens Prontas**
@@ -272,33 +268,33 @@ docker rmi -f minha-api:v1.0
 # Remover imagens sem tag (órfãs)
 docker image prune
 
-# Remover TODAS imagens não utilizadas
+# Remover todas as imagens não utilizadas
 docker image prune -a
 ```
 
-**⚠️ Atenção:** Use `-a` com cuidado em produção!
+**Atenção:** Use `-a` com cautela em produção.
 
 ---
 
-## 📦 Trabalhando com Containers
+## Trabalhando com Containers
 
-### O que são Containers? 
+### O que são Containers?
 
 Containers são **instâncias rodando** criadas a partir de imagens.  É onde sua aplicação **realmente executa**.
 
-### 📝 Comandos Essenciais
+### Comandos Essenciais
 
 #### 1. **Listar Containers**
 
 ```bash
-# Ver apenas containers RODANDO
+# Ver apenas containers EM EXECUÇÃO
 docker ps
 
 # Ver TODOS (rodando + parados)
 docker ps -a
 
 # Formato customizado
-docker ps --format "table {{.Names}}\t{{. Status}}\t{{.Ports}}"
+docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 ```
 
 **Saída exemplo:**
@@ -309,17 +305,17 @@ abc123         minha-api:v1    Up 2 hours     0.0.0.0:3000->3000/tcp   app-conta
 
 #### 2. **Criar e Rodar Container**
 
-##### 🟢 **Modo Básico**
+##### **Modo Básico**
 
 ```bash
 # Rodar em background
 docker run -d minha-api:v1.0
 
-# Explicação: 
+# Explicação:
 # -d = detached (background, libera o terminal)
 ```
 
-##### 🔵 **Com Nome e Porta (RECOMENDADO)**
+##### **Com Nome e Porta (RECOMENDADO)**
 
 ```bash
 docker run -d \
@@ -330,8 +326,8 @@ docker run -d \
 # Explicação:
 # --name: Nome amigável para o container
 # -p:  Mapear porta (HOST:CONTAINER)
-#     HOST = seu computador
-#     CONTAINER = dentro do container
+# HOST = seu computador
+# CONTAINER = dentro do container
 ```
 
 **Exemplo visual de portas:**
@@ -342,7 +338,7 @@ localhost:3000    →     porta 3000
    (acessa)             (aplicação)
 ```
 
-##### 🟣 **Com Variáveis de Ambiente**
+##### **Com Variáveis de Ambiente**
 
 ```bash
 # Variáveis individuais
@@ -351,10 +347,10 @@ docker run -d \
   -p 3000:3000 \
   -e NODE_ENV=production \
   -e DATABASE_URL=postgres://... \
-  -e API_KEY=secret123 \
-  minha-api: v1.0
+  -e API_KEY=valor-de-exemplo \
+  minha-api:v1.0
 
-# Usando arquivo . env
+# Usando arquivo .env
 docker run -d \
   --name meu-container \
   -p 3000:3000 \
@@ -362,9 +358,9 @@ docker run -d \
   minha-api:v1.0
 ```
 
-**💡 Dica:** Use `--env-file` para evitar expor secrets no terminal!
+**Recomendação:** Use `--env-file` para evitar expor credenciais no terminal.
 
-##### 🟡 **Com Volume (Sincronizar Código)**
+##### **Com Volume (Sincronizar Código)**
 
 ```bash
 # Desenvolvimento com hot-reload
@@ -374,7 +370,7 @@ docker run -d \
   -v /caminho/local:/app \
   minha-api:v1.0
 
-# Exemplo Windows: 
+# Exemplo Windows:
 # -v C:/Users/SeuNome/projeto:/app
 
 # Exemplo Linux/Mac:
@@ -384,9 +380,9 @@ docker run -d \
 **O que isso faz?**
 - Conecta sua pasta local COM a pasta do container
 - Alterações no código local → refletem automaticamente
-- **Perfeito para desenvolvimento!**
+- **Adequado para desenvolvimento.**
 
-##### 🔴 **Modo Interativo (com Terminal)**
+##### **Modo Interativo (com Terminal)**
 
 ```bash
 # Rodar e entrar direto no terminal
@@ -420,7 +416,7 @@ docker unpause meu-container
 docker kill meu-container
 ```
 
-**🕐 Diferença entre stop e kill:**
+** Diferença entre stop e kill:**
 - `stop`: Envia SIGTERM → espera 10s → envia SIGKILL
 - `kill`: Envia SIGKILL imediatamente (pode corromper dados)
 
@@ -443,7 +439,7 @@ docker logs --since 10m meu-container
 docker logs -f --timestamps meu-container
 ```
 
-**💡 Atalho útil:**
+** Atalho útil:**
 ```bash
 # Ctrl + C para sair do modo follow (-f)
 ```
@@ -464,12 +460,12 @@ docker exec meu-container cat /app/package.json
 docker exec meu-container ls -la /app
 ```
 
-**🎯 Caso de uso comum:**
+** Caso de uso comum:**
 ```bash
-# Container está rodando mas com erro
+# O container está em execução, mas apresenta erros
 docker exec -it meu-container sh
 
-# Agora você está DENTRO do container
+# Agora você está dentro do container
 # Pode debugar, testar comandos, ver arquivos
 pwd              # Ver pasta atual
 ls -la           # Listar arquivos
@@ -514,15 +510,15 @@ docker rm container1 container2 container3
 # Remover todos os containers parados
 docker container prune
 
-# Remover todos (até rodando) - CUIDADO!
+# Remover todos os containers, inclusive os que estão em execução
 docker rm -f $(docker ps -aq)
 ```
 
 ---
 
-## 🛠️ Comandos para o Dia a Dia
+## Comandos para o Dia a Dia
 
-### 🔍 Cenário 1: Ver o que está rodando
+### Cenário 1: Ver o que está rodando
 
 ```bash
 # Lista rápida
@@ -535,7 +531,7 @@ docker ps --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
 docker ps -a
 ```
 
-### 🐛 Cenário 2: Debugar um Problema
+### Cenário 2: Debugar um Problema
 
 ```bash
 # 1. Ver os logs
@@ -555,7 +551,7 @@ exit                      # Sair quando terminar
 docker stats meu-container
 ```
 
-### 🔄 Cenário 3: Atualizar Aplicação
+### Cenário 3: Atualizar Aplicação
 
 ```bash
 # 1. Parar container atual
@@ -574,9 +570,9 @@ docker run -d --name meu-container -p 3000:3000 minha-api:v1.1
 docker logs -f meu-container
 ```
 
-**💡 Dica Profissional:**
+**Recomendação:**
 ```bash
-# Fazer tudo em um comando (use com cuidado!)
+# Executar a sequência de atualização em um único comando
 docker stop meu-container && \
 docker rm meu-container && \
 docker build -t minha-api:v1.1 . && \
@@ -584,7 +580,7 @@ docker run -d --name meu-container -p 3000:3000 minha-api:v1.1 && \
 docker logs -f meu-container
 ```
 
-### 🧹 Cenário 4: Limpeza Periódica
+### Cenário 4: Limpeza Periódica
 
 ```bash
 # Limpar containers parados
@@ -599,7 +595,7 @@ docker volume prune -f
 # Limpar redes não usadas
 docker network prune -f
 
-# LIMPAR TUDO (use com cuidado!)
+# Remover todos os recursos não utilizados (use com cautela)
 docker system prune -a --volumes -f
 
 # Ver quanto espaço será liberado (sem deletar)
@@ -608,9 +604,9 @@ docker system df
 
 ---
 
-## 🎯 Fluxos Práticos Completos
+## Fluxos Práticos Completos
 
-### 📦 Setup Inicial de um Projeto
+### Setup Inicial de um Projeto
 
 ```bash
 # 1. Navegar até o projeto
@@ -619,11 +615,11 @@ cd ~/meu-projeto
 # 2. Criar Dockerfile (se não existir)
 # [Ver exemplo de Dockerfile acima]
 
-# 3. Criar . dockerignore
+# 3. Criar .dockerignore
 cat > .dockerignore << EOF
 node_modules
 npm-debug.log
-. env
+.env
 .git
 EOF
 
@@ -648,7 +644,7 @@ curl http://localhost:3000/health
 docker logs -f meu-app
 ```
 
-### 🔧 Desenvolvimento com Hot Reload
+### Desenvolvimento com Hot Reload
 
 ```bash
 # Usar volume para refletir mudanças em tempo real
@@ -656,12 +652,12 @@ docker run -d \
   --name meu-app-dev \
   -p 3000:3000 \
   -v $(pwd):/app \
-  --env-file .env. development \
+  --env-file .env.development \
   -e NODE_ENV=development \
   meu-projeto:v1.0
 
 # Agora toda alteração no código local
-# será refletida automaticamente no container! 
+# será refletida automaticamente no container!
 
 # Acompanhar logs
 docker logs -f meu-app-dev
@@ -671,7 +667,7 @@ docker stop meu-app-dev
 docker rm meu-app-dev
 ```
 
-### 🚀 Deploy para Produção
+### Deploy para Produção
 
 ```bash
 # 1. Construir imagem otimizada
@@ -699,7 +695,7 @@ docker stats meu-app-prod
 docker logs -f --tail 100 meu-app-prod
 ```
 
-### 🧪 Testes e CI/CD
+### Testes e CI/CD
 
 ```bash
 # Rodar testes em container temporário
@@ -723,9 +719,9 @@ docker run --rm \
 
 ---
 
-## ⚠️ Problemas Comuns e Soluções
+## Problemas Comuns e Soluções
 
-### 🔴 Problema 1: Container não inicia
+### Problema 1: Container não inicia
 
 **Sintomas:**
 ```bash
@@ -749,7 +745,7 @@ docker run -it minha-api:v1.0 sh
 
 ---
 
-### 🟠 Problema 2: Porta já em uso
+### Problema 2: Porta já em uso
 
 **Erro:**
 ```
@@ -759,7 +755,7 @@ Error: bind:  address already in use
 **Diagnóstico:**
 ```bash
 # Ver o que está usando a porta
-# Windows: 
+# Windows:
 netstat -ano | findstr :3000
 
 # Linux/Mac:
@@ -786,7 +782,7 @@ docker rm nome-do-container
 
 ---
 
-### 🟡 Problema 3: Container roda mas não responde
+### Problema 3: Container roda mas não responde
 
 **Sintomas:**
 ```bash
@@ -817,7 +813,7 @@ docker port meu-container
 
 ---
 
-### 🔵 Problema 4: Erro de memória (OOMKilled)
+### Problema 4: Erro de memória (OOMKilled)
 
 **Erro:**
 ```bash
@@ -849,9 +845,9 @@ docker run -d \
 
 ---
 
-### 🟢 Problema 5: Alterações não aparecem
+### Problema 5: Alterações não aparecem
 
-**Cenário:** Mudei o código mas o container não reflete
+**Cenário:** As alterações no código não são refletidas pelo container
 
 **Causa:** Sem volume montado
 
@@ -875,7 +871,7 @@ docker run -d --name meu-container -p 3000:3000 minha-api:v1.1
 
 ---
 
-### 🟣 Problema 6: Erro "no space left on device"
+### Problema 6: Erro "no space left on device"
 
 **Causa:** Docker consumiu todo o espaço em disco
 
@@ -900,17 +896,17 @@ docker system df
 
 ---
 
-## ✅ Boas Práticas
+## Boas Práticas
 
 ### 1. **Nomenclatura Clara**
 
 ```bash
-# ❌ Evite
+# Evite
 docker run -d image:latest
 docker run -d image:latest
 docker run -d image:latest
 
-# ✅ Prefira
+# Prefira
 docker run -d --name api-v1 api:v1.0
 docker run -d --name api-v2 api:v2.0
 docker run -d --name api-dev api:latest
@@ -921,14 +917,14 @@ docker run -d --name api-dev api:latest
 ### 2. **Versionamento Semântico**
 
 ```bash
-# ❌ Evite em produção
-docker build -t minha-api:latest . 
+# Evite em produção
+docker build -t minha-api:latest .
 
-# ✅ Use versões explícitas
-docker build -t minha-api:v1.0. 0 .
-docker build -t minha-api:v1.0.1 . 
+# Use versões explícitas
+docker build -t minha-api:v1.0.0 .
+docker build -t minha-api:v1.0.1 .
 
-# ✅ Pode usar latest como alias
+# Pode usar latest como alias
 docker tag minha-api:v1.0.1 minha-api:latest
 ```
 
@@ -937,13 +933,13 @@ docker tag minha-api:v1.0.1 minha-api:latest
 ### 3. **Variáveis de Ambiente Seguras**
 
 ```bash
-# ❌ Nunca exponha secrets no comando
+# Nunca exponha secrets no comando
 docker run -e DB_PASSWORD=senha123 minha-api:v1
 
-# ✅ Use arquivo . env
+# Use arquivo .env
 docker run --env-file .env minha-api:v1
 
-# ✅ Ou Docker Secrets (swarm mode)
+# Ou Docker Secrets (swarm mode)
 echo "senha123" | docker secret create db_password -
 ```
 
@@ -964,13 +960,13 @@ docker system df
 ### 5. **Logs Estruturados**
 
 ```bash
-# ❌ Evite
+# Evite
 docker logs meu-container | grep error
 
-# ✅ Prefira
+# Prefira
 docker logs --timestamps --since 1h meu-container
 
-# ✅ Use ferramentas de logging
+# Use ferramentas de logging
 # - Configurar JSON logs
 # - Enviar para ELK Stack, Datadog, etc
 ```
@@ -987,7 +983,7 @@ HEALTHCHECK --interval=30s --timeout=3s \
   CMD curl -f http://localhost:3000/health || exit 1
 ```
 
-Verificar status: 
+Verificar status:
 ```bash
 docker ps
 # Veja a coluna STATUS
@@ -1000,11 +996,11 @@ docker ps
 
 ### 7. **Multi-stage Builds**
 
-Reduzir tamanho da imagem: 
+Reduzir tamanho da imagem:
 
 ```dockerfile
 # Stage 1: Build
-FROM node: 18 AS builder
+FROM node:18 AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm install
@@ -1021,40 +1017,40 @@ CMD ["node", "dist/main.js"]
 
 **Resultado:**
 - Imagem com build:  1.2GB
-- Imagem final: 150MB ✨
+- Imagem final: 150MB
 
 ---
 
 ### 8. **Dockerfile Best Practices**
 
 ```dockerfile
-# ✅ Use imagens oficiais e específicas
+# Use imagens oficiais e específicas
 FROM node:18-alpine
 
-# ✅ Crie um usuário não-root
+# Crie um usuário não-root
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 USER appuser
 
-# ✅ Copie dependências primeiro (cache)
+# Copie dependências primeiro (cache)
 COPY package*.json ./
 RUN npm ci --only=production
 
-# ✅ Copie código depois
-COPY . . 
+# Copie código depois
+COPY . .
 
-# ✅ Exponha porta documentada
+# Exponha porta documentada
 EXPOSE 3000
 
-# ✅ Use ENTRYPOINT + CMD
+# Use ENTRYPOINT + CMD
 ENTRYPOINT ["node"]
 CMD ["dist/main.js"]
 ```
 
 ---
 
-### 9. **. dockerignore**
+### 9. **.dockerignore**
 
-Sempre criar: 
+Sempre criar:
 
 ```dockerignore
 # Dependências
@@ -1064,7 +1060,7 @@ npm-debug.log
 # Arquivos sensíveis
 .env
 .env.local
-*. key
+*.key
 *.pem
 
 # Git
@@ -1083,7 +1079,7 @@ build
 # Testes
 coverage
 __tests__
-*. test.js
+*.test.js
 ```
 
 ---
@@ -1097,7 +1093,7 @@ docker run -d --restart no minha-api:dev
 # Produção
 docker run -d --restart unless-stopped minha-api:prod
 
-# Opções: 
+# Opções:
 # - no:  Nunca reinicia (padrão)
 # - on-failure: Só se falhar
 # - always: Sempre (mesmo após reboot)
@@ -1106,19 +1102,19 @@ docker run -d --restart unless-stopped minha-api:prod
 
 ---
 
-## 📋 Cheat Sheet
+## Referência Rápida
 
-### 🖼️ IMAGENS
+### IMAGENS
 
 | Comando | O que faz | Quando usar |
 |---------|-----------|-------------|
 | `docker images` | Lista todas imagens | Ver o que tenho instalado |
-| `docker build -t nome: tag .` | Constrói imagem | Após alterar Dockerfile |
+| `docker build -t nome:tag .` | Constrói imagem | Após alterar Dockerfile |
 | `docker pull nome:tag` | Baixa imagem | Usar imagem pública |
 | `docker rmi nome:tag` | Remove imagem | Limpar espaço |
 | `docker image prune` | Remove órfãs | Limpeza semanal |
 
-### 📦 CONTAINERS
+### CONTAINERS
 
 | Comando | O que faz | Quando usar |
 |---------|-----------|-------------|
@@ -1131,7 +1127,7 @@ docker run -d --restart unless-stopped minha-api:prod
 | `docker rm nome` | Remove parado | Limpar containers antigos |
 | `docker rm -f nome` | Remove rodando | Forçar remoção |
 
-### 🐛 DEBUG
+### DEBUG
 
 | Comando | O que faz | Quando usar |
 |---------|-----------|-------------|
@@ -1141,7 +1137,7 @@ docker run -d --restart unless-stopped minha-api:prod
 | `docker inspect nome` | Ver config completa | Entender setup |
 | `docker stats nome` | Ver recursos | Checar CPU/RAM |
 
-### 🧹 LIMPEZA
+### LIMPEZA
 
 | Comando | O que faz | Quando usar |
 |---------|-----------|-------------|
@@ -1150,7 +1146,7 @@ docker run -d --restart unless-stopped minha-api:prod
 | `docker system prune` | Limpa tudo | Quando sem espaço |
 | `docker system df` | Ver uso de espaço | Antes de limpar |
 
-### 🚀 COMBOS ÚTEIS
+### COMBOS ÚTEIS
 
 ```bash
 # Ver logs em tempo real dos últimos 100 linhas
@@ -1172,23 +1168,23 @@ docker ps -q
 docker cp meu-container:/app/logs.txt ./logs.txt
 
 # Copiar arquivo do host para container
-docker cp ./config. json meu-container:/app/config.json
+docker cp ./config.json meu-container:/app/config.json
 ```
 
 ---
 
-## 🎓 Resumo Executivo
+## Resumo Executivo
 
 ### Para Começar
 1. Instale Docker Desktop
 2. Crie um `Dockerfile`
-3. Construa:  `docker build -t meu-app: v1 . `
+3. Construa:  `docker build -t meu-app:v1 . `
 4. Rode: `docker run -d -p 3000:3000 meu-app:v1`
 5. Veja logs: `docker logs -f <container-name>`
 
 ### Para Desenvolvimento
 - Use volumes:  `-v $(pwd):/app`
-- Use arquivo . env: `--env-file .env`
+- Use arquivo .env: `--env-file .env`
 - Acompanhe logs: `docker logs -f`
 
 ### Para Produção
@@ -1210,7 +1206,7 @@ docker cp ./config. json meu-container:/app/config.json
 
 ---
 
-## 📚 Próximos Passos
+## Próximos Passos
 
 Após dominar o básico, explore:
 
@@ -1222,21 +1218,21 @@ Após dominar o básico, explore:
 
 ---
 
-## 🤝 Contribuindo
+## Contribuindo
 
-Encontrou algum erro ou tem sugestões? 
+Para relatar erros ou enviar sugestões:
 - Abra uma issue no GitHub
 - Envie um pull request
-- Compartilhe com outros devs!
+- Compartilhe com outros desenvolvedores.
 
 ---
 
 **Última atualização:** 22 de janeiro de 2026
 
-**Licença:** MIT - Use e compartilhe livremente!  🚀
+**Licença:** MIT - Use e compartilhe conforme os termos da licença.
 
 ---
 
-### 💡 Dica Final
+### Observação Final
 
-> "Docker não é difícil, é diferente. Invista tempo entendendo imagens vs containers, e tudo fará sentido!" 
+> A compreensão das diferenças entre imagens e containers é essencial para utilizar o Docker com eficiência.
